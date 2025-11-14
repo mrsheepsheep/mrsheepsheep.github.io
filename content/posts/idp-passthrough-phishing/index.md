@@ -58,11 +58,11 @@ This method usually requires to spoof the victim's username, especially in the c
 
 The known-login phishing method can also be combined with the prefill method to increase the success rate.
 
-In some cases, the Known-login method *may* be considered a vulnerability that can be fixed by the provider.
+In some cases, the known-login method *may* be considered a vulnerability that can be fixed by the provider.
 
 ### Prefill phishing (a.k.a. login hint phishing)
 
-To prevent known-login ohishing, some identity providers require tenant / organization owners to prove ownership of the domain before they can use it.
+To prevent known-login phishing, some identity providers require tenant / organization owners to prove ownership of the domain before they can use it.
 
 However, it is still possible to perform a prefill attack, which allows an attacker to prefill the username field with a username that's already in the attacker's directory.
 
