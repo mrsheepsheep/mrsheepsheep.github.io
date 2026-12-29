@@ -1,4 +1,4 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://mrsheepsheep.github.io/'
 languageCode = 'en-us'
 title = "MrSheepSheep's curiosities"
 theme = "paper"
@@ -22,3 +22,5 @@ theme = "paper"
 
   # misc
   monoDarkIcon = true                       # show monochrome dark mode icon
+  favicon = 'favicon.svg'                   # pixel sheep mascot
+  appleTouchIcon = 'apple-touch-icon.png'

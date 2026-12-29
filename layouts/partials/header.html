@@ -3,10 +3,16 @@
 >
   <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto min-w-0">
     <a
-      class="-translate-y-[1px] text-xl lg:text-2xl font-medium truncate"
+      class="site-title -translate-y-[1px] text-xl lg:text-2xl font-medium truncate flex items-center"
       href="{{- `` | absURL -}}"
-      >{{ site.Title }}</a
     >
+      <img
+        src="{{- `sheep.svg` | absURL -}}"
+        alt=""
+        class="sheep-logo h-7 lg:h-8 w-auto shrink-0 ltr:mr-2 rtl:ml-2"
+      />
+      {{ site.Title }}
+    </a>
     <div
       class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer {{ if site.Params.monoDarkIcon }}[background:url(./theme.svg)_left_center/cover_no-repeat] dark:invert{{ else }}[background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)]{{ end }} dark:[background-position:right]"
       role="button"
@@ -62,6 +68,23 @@
     const btnDark = document.querySelector('.btn-dark');
     btnDark.addEventListener('click', () => {
       setDark(localStorage.getItem('dark') !== 'true');
+    });
+
+    // fade-out on internal navigation
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.addEventListener('click', (event) => {
+      if (reduceMotion.matches || event.defaultPrevented) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target.closest('a');
+      if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname && url.hash) return;
+      event.preventDefault();
+      htmlClass.add('page-leaving');
+      setTimeout(() => {
+        window.location.href = url.href;
+      }, 200);
     });
   </script>
 
