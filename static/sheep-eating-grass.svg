@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 12" width="360" height="180" shape-rendering="crispEdges">
+<style>
+  .grazing-head {
+    animation: graze 4.8s steps(1, end) infinite;
+  }
+  .grazing-head-tilt {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: graze-tilt 4.8s steps(1, end) infinite;
+  }
+  .grazing-grass {
+    animation: nibble 4.8s steps(1, end) infinite;
+  }
+  .grazing-eye {
+    animation: blink 4.8s steps(1, end) infinite;
+  }
+  .grazing-tail {
+    animation: tail-wag 4.8s steps(1, end) infinite;
+  }
+  @keyframes graze {
+    0%, 18% { transform: translate(0, 0); }
+    25%, 52% { transform: translate(-3px, 3px); }
+    60%, 100% { transform: translate(0, 0); }
+  }
+  @keyframes graze-tilt {
+    0%, 18%, 60%, 100% { transform: rotate(0deg) scaleX(1); }
+    25%, 52% { transform: rotate(-12deg) scaleX(-1); }
+  }
+  @keyframes nibble {
+    0%, 18% { opacity: 1; transform: translate(0, 0); }
+    25%, 52% { opacity: 0.35; transform: translate(0, 1px); }
+    60%, 100% { opacity: 1; transform: translate(0, 0); }
+  }
+  @keyframes blink {
+    0%, 7%, 13%, 100% { opacity: 1; }
+    8%, 12% { opacity: 0; }
+  }
+  @keyframes tail-wag {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(0, -1px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .grazing-head,
+    .grazing-head-tilt,
+    .grazing-grass,
+    .grazing-eye,
+    .grazing-tail {
+      animation: none;
+    }
+  }
+</style>
+<rect x="1" y="11" width="7" height="1" fill="#166534"/>
+<g class="grazing-grass">
+  <rect x="2" y="8" width="1" height="3" fill="#16a34a"/>
+  <rect x="4" y="7" width="1" height="4" fill="#4ade80"/>
+  <rect x="6" y="9" width="1" height="2" fill="#16a34a"/>
+  <rect x="7" y="10" width="1" height="1" fill="#4ade80"/>
+</g>
+<g transform="translate(5 0)">
+  <g fill="#4ade80">
+    <rect x="9" y="4" width="6" height="1"/>
+    <rect x="3" y="5" width="13" height="1"/>
+    <rect x="2" y="6" width="14" height="1"/>
+    <rect x="2" y="7" width="14" height="1"/>
+    <rect x="3" y="8" width="12" height="1"/>
+    <rect x="3" y="9" width="2" height="1"/>
+    <rect x="6" y="9" width="2" height="1"/>
+    <rect x="10" y="9" width="2" height="1"/>
+    <rect x="13" y="9" width="2" height="1"/>
+  </g>
+  <g fill="#166534">
+    <rect x="3" y="10" width="2" height="1"/>
+    <rect x="6" y="10" width="2" height="1"/>
+    <rect x="10" y="10" width="2" height="1"/>
+    <rect x="13" y="10" width="2" height="1"/>
+  </g>
+  <g class="grazing-tail" fill="#4ade80">
+    <rect x="16" y="6" width="1" height="1"/>
+  </g>
+  <g class="grazing-head">
+    <g class="grazing-head-tilt">
+      <g fill="#4ade80">
+        <rect x="3" y="0" width="4" height="1"/>
+        <rect x="2" y="1" width="6" height="1"/>
+        <rect x="3" y="2" width="2" height="1"/>
+        <rect x="2" y="3" width="2" height="1"/>
+        <rect x="2" y="4" width="2" height="1"/>
+      </g>
+      <g fill="#166534">
+        <rect x="1" y="2" width="2" height="1"/>
+        <rect x="1" y="3" width="1" height="1"/>
+      </g>
+      <g fill="#fef9c3">
+        <rect x="5" y="2" width="4" height="1"/>
+        <rect x="4" y="3" width="2" height="1"/>
+        <rect x="7" y="3" width="2" height="1"/>
+        <rect x="4" y="4" width="3" height="1"/>
+      </g>
+      <rect class="grazing-eye" x="6" y="3" width="1" height="1" fill="#000000"/>
+      <rect x="7" y="4" width="2" height="1" fill="#db2777"/>
+    </g>
+  </g>
+</g>
+</svg>

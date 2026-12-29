@@ -24,7 +24,7 @@ enableRobotsTXT = true
   linkedin = 'alexandresouleau'             # linkedin.com/in/YOUR_LINKEDIN_ID
 
   # home page profile
-  avatar = '/avatar.jpeg'
+  avatar = '/sheep-eating-grass.svg'                 # animated sheep logo
   name = 'Alexandre Souleau'
   bio = 'Insecure by design'
 

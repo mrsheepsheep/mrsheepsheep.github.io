@@ -43,6 +43,10 @@ img,
   image-rendering: pixelated;
 }
 
+main img[src$="sheep-eating-grass.svg"] {
+  object-fit: contain;
+}
+
 /* pixelated theme icons (dark toggle + social icons are CSS backgrounds).
    Size forced here because the theme's compiled Tailwind CSS has no h-8/w-8. */
 .btn-dark,
