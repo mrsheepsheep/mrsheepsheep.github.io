@@ -1,6 +1,7 @@
 ---
 title: 'Advanced Microsoft Phishing with a QuickAssist XSS'
-tags: ['Phishing', 'Microsoft']
+description: 'Exploiting a Quick Assist XSS to bypass consent prompts and take control of a Windows workstation.'
+tags: ['Phishing', 'Microsoft', 'XSS', 'Windows']
 date: '2024-11-14T00:00:00+01:00'
 ---
 
@@ -31,7 +32,7 @@ When run in normal operations, QuickAssist will display the following consent me
 
 Once the sharing has started, the helper cannot take control over the sharer’s desktop unless another consent request is approved by the sharer, as shown in the screenshot below :
 
-![image-0.png](images/image-1.png)
+![image-0.png](images/image-1.webp)
 
 
 #### Exploitation
@@ -137,7 +138,7 @@ Without diving too deep into the technical details, the easiest way I’ve found
 https://remoteassistance.support.services.microsoft.com/api/v2.0/remoteassistance/createconsumersession
 ```
 
-![image-0.png](images/image-2.png)
+![image-0.png](images/image-2.webp)
 
 By intercepting the response, we can easily change values before they are stored in Javascript and sent in further requests and websocket messages.
 
@@ -163,7 +164,7 @@ The displayed message contains a very basic malicious `a` tag which uses the `ja
 
 Left pane is the attacker, right pane is the victim. Attacker trafic is intercepted and forged manually using Burpsuite, but the whole setup could have been fully automated.
 
-![image-4.gif](images/image-4.gif)
+<video src="images/image-4.mp4" controls preload="metadata" playsinline aria-label="Quick Assist exploitation demonstration"></video>
 
 
 **FullControl consent bypass**

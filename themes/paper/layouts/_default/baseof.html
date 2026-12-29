@@ -24,6 +24,8 @@
 {{- if site.Params.avatar -}}<!---->
 {{- if in site.Params.avatar "http" -}}<!---->
 {{- $.Scratch.Set "avatar_url" site.Params.avatar -}}<!---->
+{{- else if in site.Params.avatar "/" -}}<!---->
+{{- $.Scratch.Set "avatar_url" (site.Params.avatar | absURL) -}}<!---->
 {{- else -}}<!---->
 {{- $official_cdn := "https://www.gravatar.com/avatar/" -}}<!---->
 {{- $cdn := (site.Params.gravatarCdn | default $official_cdn) -}}<!---->

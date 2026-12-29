@@ -1,7 +1,8 @@
 ---
 title: 'Abusing Cloud Identity Providers for Phishing'
+description: 'Abusing federated cloud identity providers for phishing through passthrough authentication, known logins, and password prefill.'
 date: '2025-06-03T00:00:00+01:00'
-tags: ['Phishing', 'Entra ID', 'Okta', 'Cloud', 'Auth0', 'PingIdentity']
+tags: ['Phishing', 'Entra ID', 'Okta', 'Cloud', 'Auth0', 'PingIdentity', 'Identity']
 ---
 
 Many Cloud identity providers offer the ability to delegate authentication to an external identity providers. This is known as Federated authentication.
@@ -124,8 +125,8 @@ client_id=00001111-aaaa-2222-bbbb-3333cccc4444
 
 Previously, Entra ID was vulnerable to UPN spoofing, allowing attackers to spoof arbitrary logins, as shown in the demo video :
 
-[![demos/entra.mp4](demos/entra.png)](demos/entra.mp4)
-<video src="demos/entra.mp4" controls="1"></video>
+[![demos/entra.mp4](demos/entra.webp)](demos/entra.mp4)
+<video src="demos/entra.mp4" controls preload="metadata" playsinline></video>
 
 **Generic example**
 
@@ -153,7 +154,7 @@ Full domain typosquatting is also possible but requires the attacker to prove do
 
 However, it is possible to use the Okta LDAP agent and a catch-all user proxy to enhance PushSecurity's attack and remove the known-login requirement, making it a full Passthrough phishing.
 
-[![demos/okta.mp4](demos/okta.png)](demos/okta.mp4)
+[![demos/okta.mp4](demos/okta.webp)](demos/okta.mp4)
 
 ### Auth0
 

@@ -8,7 +8,7 @@ date = '2025-05-03T00:00:00+01:00'
 
 When identity providers do the phishing for us
 
-![bg left](images/kyle-phishing.png)
+![bg left](images/kyle-phishing.webp)
 
 # Obligatory Disclaimer
 
@@ -20,7 +20,7 @@ Only for educational purposes and authorized / simulated environments.
 
 Once upon a time... in 2019
 
-![bg left](images/story.png)
+![bg left](images/story.jpg)
 
 ## Azure Pass-Through-Authentication
 
@@ -36,7 +36,7 @@ https://aadinternals.com/post/pta/
 
 ---
 
-![h:12cm](images/xpn-youtube.png)
+![h:12cm](images/xpn-youtube.webp)
 
 # PTASpy
 
@@ -50,7 +50,7 @@ Can we trick a victim to log into our own tenant ?
 
 ---
 
-<video src="demos/entra.mp4" width="900" controls="1"></video>
+<video src="demos/entra.mp4" width="900" controls preload="metadata" playsinline></video>
 
 # What sorcery is this ?
 
@@ -227,7 +227,7 @@ Catch-all 🔥🔥🔥
 
 ---
 
-<video src="demos/okta.mp4" controls="1" width="1000"></video>
+<video src="demos/okta.mp4" controls preload="metadata" playsinline width="1000"></video>
 
 ## Auth0 (Okta)
 
@@ -247,7 +247,7 @@ External OTP
 
 ---
 
-![h:500](images/auth0-branding.png)
+![h:500](images/auth0-branding.webp)
 
 ---
 
@@ -296,7 +296,7 @@ Providers won't fix it.
 
 Okta don't care.
 
-![h:500](images/okta-wontfix.png)
+![h:500](images/okta-wontfix.webp)
 
 # Countermeasures & hunting
 

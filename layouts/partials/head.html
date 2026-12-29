@@ -16,15 +16,17 @@
 
   <!-- author -->
   {{- $site_author := or site.Author.name site.Params.name site.Title -}}
+  {{- $site_description := site.Params.description -}}
   <!---->
   {{- if eq .Kind "page" -}}
-  <meta name="description" content="{{- .Summary -}}" />
+  {{- $description := or .Params.description .Summary -}}
+  <meta name="description" content="{{- $description | plainify | truncate 160 -}}" />
   <meta name="author" content="{{- or .Params.author $site_author -}}" />
   {{- else -}}
   <!---->
   <meta
     name="description"
-    content="{{- site.Params.description | default (print `A personal blog`) -}}"
+    content="{{- $site_description | default (print `A personal blog`) | plainify | truncate 160 -}}"
   />
   <meta name="author" content="{{- $site_author -}}" />
   {{- end -}}

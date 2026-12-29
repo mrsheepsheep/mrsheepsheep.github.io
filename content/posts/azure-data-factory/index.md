@@ -1,5 +1,7 @@
 ---
 title: 'Exploiting Azure Data Factory to reach on-premise assets'
+description: 'Exploiting Azure Data Factory file-server credentials to reach on-premise assets.'
+tags: ['Azure', 'Data Factory', 'Cloud', 'Active Directory']
 date: '2023-01-31T00:00:00+01:00'
 ---
 
@@ -59,11 +61,11 @@ And the response :
 
 When setting up the credentials on the File Server, it seemed obvious that the credentials and file server location are tied together. But unexpectedly, they are not! In this case, we should be tied to the « Shared files » SMB share. Trying to tamper the « host » property to change the destination leads to an error:
 
-![](images/image-8.avif)
+![](images/image-8.webp)
 
 But what happens if we try to specify an arbitrary `itemPath` attribute ?
 
-![](images/image-9.avif)
+![](images/image-9.webp)
 
 We get the full directory listing of the C drive ! This is the local filesystem of the IR node. Enumerating contents of any directory is possible as long as the user we configured previously (here, the local administrator account) has privileges to do so. It is also possible to do that on a remote server, for example a Domain Controller « NETLOGON » share.
 
@@ -73,15 +75,15 @@ Now that we can enumerate directory contents, let’s try to read some files. Us
 
 Inside the JSON data, a `location` structure specifies the `fileName` and `folderPath` of the file we want to preview.
 
-![](images/image-11.avif)
+![](images/image-11.webp)
 
 Inside the `GET` parameters, we can specify the (unlimited ?) number of rows we want to read in the file. Let’s change the file location to something outside of the File Server. Changing the `columnDelimiter`, `escapeChar` and `quoteChar` to empty values also help reading contents :thumbsup:
 
-![](images/image-12.avif)
+![](images/image-12.webp)
 
 And there we go, reading arbitrary files! Using a remote SMB path just works as well:
 
-![](images/image-13.avif)
+![](images/image-13.webp)
 
 ### Writing files
 
@@ -102,13 +104,13 @@ The contents of the source will be copied into the destination, if you have the 
 
 Such as a DC’s `SYSVOL` containing startup scripts, useful for collecting technical information, or even passwords!
 
-![](images/image-14.avif)
+![](images/image-14.webp)
 
 #### Leaking the NTLM hash of the File Server account
 
 Since this is a SSRF, we can also use that to obtain NTLM credentials of the configured account if the firewall allows it :
 
-![](images/image-15.avif)
+![](images/image-15.webp)
 
 #### Network reconnaissance
 
