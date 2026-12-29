@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 12" width="360" height="180" shape-rendering="crispEdges">
 <style>
   .grazing-head {
-    animation: graze 2.4s steps(1, end) infinite;
+    animation: graze 4.8s steps(1, end) infinite;
   }
   .grazing-head-tilt {
     transform-box: fill-box;
     transform-origin: center;
-    animation: graze-tilt 2.4s steps(1, end) infinite;
+    animation: graze-tilt 4.8s steps(1, end) infinite;
   }
   .grazing-grass {
-    animation: nibble 2.4s steps(1, end) infinite;
+    animation: nibble 4.8s steps(1, end) infinite;
   }
   .grazing-eye {
-    animation: blink 2.4s steps(1, end) infinite;
+    animation: blink 4.8s steps(1, end) infinite;
   }
   .grazing-tail {
-    animation: tail-wag 2.4s steps(1, end) infinite;
+    animation: tail-wag 4.8s steps(1, end) infinite;
   }
   @keyframes graze {
     0%, 18% { transform: translate(0, 0); }
@@ -23,8 +23,8 @@
     60%, 100% { transform: translate(0, 0); }
   }
   @keyframes graze-tilt {
-    0%, 18%, 60%, 100% { transform: rotate(0deg); }
-    25%, 52% { transform: rotate(-12deg); }
+    0%, 18%, 60%, 100% { transform: rotate(0deg) scaleY(1); }
+    25%, 52% { transform: rotate(-12deg) scaleY(-1); }
   }
   @keyframes nibble {
     0%, 18% { opacity: 1; transform: translate(0, 0); }
