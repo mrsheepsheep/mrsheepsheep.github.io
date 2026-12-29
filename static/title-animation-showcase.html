@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Title animation showcase</title>
+    <style>
+      @font-face {
+        font-family: 'Silkscreen';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('/fonts/silkscreen-400.ttf') format('truetype');
+      }
+
+      :root {
+        color-scheme: dark;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        background: #0b150b;
+        color: #f0fdf4;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 48px 24px;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 15% 15%, #14532d 0, transparent 35%),
+          radial-gradient(circle at 85% 85%, #166534 0, transparent 32%),
+          #0b150b;
+      }
+
+      .showcase {
+        width: min(100%, 900px);
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: #4ade80;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .intro {
+        margin: 0 0 32px;
+        color: #bbf7d0;
+        font-size: clamp(14px, 2vw, 18px);
+        line-height: 1.6;
+      }
+
+      .demo-card {
+        padding: clamp(24px, 5vw, 56px);
+        border: 2px solid #14532d;
+        background: #0b150b;
+        box-shadow: 12px 12px 0 #14532d;
+      }
+
+      .demo-card + .demo-card {
+        margin-top: 32px;
+      }
+
+      .demo-label {
+        margin: 0 0 20px;
+        color: #86efac;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .animated-title {
+        margin: 0;
+        color: #4ade80;
+        font-family: 'Silkscreen', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: clamp(24px, 5vw, 48px);
+        font-weight: 400;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+      }
+
+      .animated-title--small {
+        font-size: clamp(16px, 3vw, 24px);
+      }
+
+      .title-letter {
+        display: inline-block;
+        opacity: 0;
+        transform: translate(var(--title-x), var(--title-y));
+        animation: title-letter-enter 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation-delay: calc(var(--title-index) * 32ms);
+        will-change: transform, opacity;
+      }
+
+      .title-space {
+        display: inline-block;
+        width: 0.45em;
+      }
+
+      @keyframes title-letter-enter {
+        from {
+          opacity: 0;
+          transform: translate(var(--title-x), var(--title-y));
+        }
+        to {
+          opacity: 1;
+          transform: translate(0, 0);
+        }
+      }
+
+      .controls {
+        margin-top: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+      }
+
+      button {
+        padding: 12px 18px;
+        border: 2px solid #4ade80;
+        border-radius: 0;
+        background: #4ade80;
+        color: #0b150b;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #86efac;
+        border-color: #86efac;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #f0fdf4;
+        outline-offset: 4px;
+      }
+
+      .hint {
+        margin: 0;
+        color: #86efac;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .title-letter {
+          opacity: 1;
+          transform: none;
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="showcase">
+      <p class="eyebrow">Motion study / 001</p>
+      <p class="intro">
+        A fast, letter-by-letter entrance. Every character arrives from a random side.
+      </p>
+
+      <section class="demo-card" aria-labelledby="header-title-label">
+        <p class="demo-label" id="header-title-label">Header title</p>
+        <div class="animated-title animated-title--small" data-animate>
+          MrSheepSheep's curiosities
+        </div>
+      </section>
+
+      <section class="demo-card" aria-labelledby="article-title-label">
+        <p class="demo-label" id="article-title-label">Article title</p>
+        <h2 class="animated-title" data-animate>Docker XSS to RCE</h2>
+      </section>
+
+      <div class="controls">
+        <button id="replay" type="button">Replay animation</button>
+        <p class="hint">32 ms stagger · 340 ms per letter · reduced-motion friendly</p>
+      </div>
+    </main>
+
+    <script>
+      const directions = [
+        { x: '-0.8em', y: '0' },
+        { x: '0.8em', y: '0' },
+        { x: '0', y: '-0.8em' },
+        { x: '0', y: '0.8em' },
+      ];
+
+      function animateTitle(element) {
+        const text = element.textContent.trim().replace(/\s+/g, ' ');
+        element.setAttribute('aria-label', text);
+        element.textContent = '';
+
+        const fragment = document.createDocumentFragment();
+        Array.from(text).forEach((character, index) => {
+          if (character === ' ') {
+            const space = document.createElement('span');
+            space.className = 'title-space';
+            space.setAttribute('aria-hidden', 'true');
+            fragment.append(space);
+            return;
+          }
+
+          const direction = directions[Math.floor(Math.random() * directions.length)];
+          const letter = document.createElement('span');
+          letter.className = 'title-letter';
+          letter.textContent = character;
+          letter.setAttribute('aria-hidden', 'true');
+          letter.style.setProperty('--title-x', direction.x);
+          letter.style.setProperty('--title-y', direction.y);
+          letter.style.setProperty('--title-index', index);
+          fragment.append(letter);
+        });
+        element.append(fragment);
+      }
+
+      function play() {
+        document.querySelectorAll('[data-animate]').forEach(animateTitle);
+      }
+
+      document.querySelector('#replay').addEventListener('click', play);
+      play();
+    </script>
+  </body>
+</html>
