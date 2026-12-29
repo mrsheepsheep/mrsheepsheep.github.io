@@ -1,5 +1,6 @@
 ---
 title: Scrapping codesandbox.io for Discord bot tokens
+tags: ['Discord', 'CodeSandbox', 'Secrets']
 description: >-
   More than 500 Discord bot tokens leaked on codesandbox.io, thousands of
   servers and 385 000 users could have been hit. Full Administrator rights on
@@ -15,7 +16,7 @@ But I’m not here to talk about Github scraping. Today, I found another juicy t
 
 Codesandbox (at the time of writing) provides web-based IDEs (“sandboxes”) for developing all kind of applications (mostly websites). It supports many different languages and has all the features you would need for developing an app from prototype to deployment. It’s great, and the free plan offers everything you need except unlimited private sandboxes.
 
-![images/image-1.png](images/image-1.png)
+![images/image-1.webp](images/image-1.webp)
 
 As I’m writing this, codesandbox.io is hosting nearly 11 million projects publicly. You can search for sandboxes by name, tag, environment, or dependencies the projet may require.
 
@@ -23,7 +24,7 @@ As I’m writing this, codesandbox.io is hosting nearly 11 million projects publ
 
 I’m often developing Discord bots for fun, and I was curious about running or testing bots on codesandbox. It appears many projects have tried (and succeeded).
 
-![images/image-1.png](images/image-2.png)
+![images/image-1.webp](images/image-2.webp)
 
 Obviously, not all projects are completed. Many of them are just drafts that do nothing interesting.
 
@@ -41,7 +42,7 @@ Once I scraped all sandboxes, I ended up with 1147 discord tokens. That’s a 1/
 
 I repeat, 25% sandboxes are exposing discord tokens publicly on this website. This is huge !!!
 
-![images/image-1.png](images/image-3.png)
+![images/image-1.webp](images/image-3.png)
 
 #### Beep boop ?
 
@@ -57,7 +58,7 @@ So I guess it didn’t take long for me to… check what was going on with these
 
 Messages were fuzzing, and funny enough, some Minecraft server logs were showing up, but something really stood out of the ordinary ; a single bot, **Meteor#7315**, was **spamming** my terminal. And messages didn’t came from just one server, there were **hundreds** of them !!! I was receiving between 4000 and 8000 messages every minute.
 
-![images/image-1.png](images/image-4.png)
+![images/image-1.webp](images/image-4.webp)
 
 #### Hitting a meteor … 🌠
 
@@ -65,7 +66,7 @@ Okay, so let’s forget about the small bots for a minute. Based on the number o
 
 So let’s try to invite the bot !
 
-![images/image-1.png](images/image-5.png)
+![images/image-1.webp](images/image-5.webp)
 
 So… the bot is asking for Administrator permissions. That’s the worst thing that could happen. The bot wants to be able to read and send messages on all channels (potentially to other bots, too), ban members, edit roles, change the server owner, create channels, webhooks…
 
@@ -77,17 +78,17 @@ Better contact the developer right now !
 
 I wooshed in the bot’s official Discord server to warn about the issue and sent a private message to the developer. I also talked about the issue on the general channels.
 
-![images/image-1.png](images/image-6.png)
+![images/image-1.webp](images/image-6.png)
 
 I found out they had a “Bug Hunter” role so I also decided to assign it to myself while waiting.
 
-![images/image-1.png](images/image-7.png)
+![images/image-1.webp](images/image-7.png)
 
 Quickly after that, the developer hit the “Regenerate token” button on Discord developer portal. I was finally disconnected.
 
 But apparently, the developer had some issues with the new token. He was not able to retrieve the new one, and the bot is now shut down until Discord support team fixes the issue.
 
-![images/image-1.png](images/image-8.png)
+![images/image-1.webp](images/image-8.png)
 
 #### End words
 
@@ -101,6 +102,6 @@ This night, 600 Discord bots died between my hands (hopefully for a short period
 
 Statistics I obtained from this discovery showed that this leak could have affected a minimum of **385 000** users.
 
-![images/image-1.png](images/image-9.png)
+![images/image-1.webp](images/image-9.png)
 
-![images/image-1.png](images/image-10.png)
+![images/image-1.webp](images/image-10.webp)

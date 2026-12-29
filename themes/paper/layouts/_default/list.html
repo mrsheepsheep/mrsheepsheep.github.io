@@ -1,4 +1,14 @@
 {{- define "main" -}}
+{{- if eq .Kind "taxonomy" -}}
+<h1 class="mb-14">#{{ .Title }}</h1>
+<div>
+  {{- range .Data.Terms.Alphabetical }}
+  <p>
+    <a class="link" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} ({{ .Count }})</a>
+  </p>
+  {{- end }}
+</div>
+{{- else -}}
 
 <!-- Tag Title -->
 {{- if and .Title (eq .Type "tags") -}}
@@ -80,4 +90,5 @@ $paginator.Pages -}}<!---->
 </nav>
 {{- end -}}<!---->
 
+{{- end -}}
 {{- end -}}
