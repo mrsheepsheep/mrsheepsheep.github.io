@@ -52,6 +52,13 @@ img,
   image-rendering: pixelated;
 }
 
+/* mobile menu button: narrower than the theme default (5rem) and aligned
+   with the reduced header padding (px-4) so it never overflows. */
+.btn-menu {
+  width: 48px;
+  margin-right: -16px;
+}
+
 /* pixel font for site title and headings */
 .site-title,
 h1,
@@ -66,6 +73,28 @@ h3 {
 }
 html.dark .site-title {
   color: #4ade80;
+}
+
+/* site title sizing + truncation.
+   The theme's compiled Tailwind CSS lacks min-w-0/text-sm, so the
+   flex shrinking chain is defined here explicitly. */
+.title-wrapper,
+.site-title,
+.site-title-text {
+  min-width: 0;
+}
+.site-title {
+  font-size: 14px;
+}
+.site-title-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (width >= 64rem) {
+  .site-title {
+    font-size: 20px;
+  }
 }
 
 /* green buttons */
@@ -102,12 +131,26 @@ html.dark ::selection {
   color: #f0fdf4;
 }
 
-/* subtle green bottom border on header */
-header {
+/* site header: the compiled Tailwind CSS lacks px-4/lg:h-8/ltr:mr-2,
+   so spacing and mascot sizing are defined here. */
+.site-header {
+  padding-inline: 16px;
   border-bottom: 2px solid #bbf7d0;
 }
-html.dark header {
+html.dark .site-header {
   border-bottom-color: #14532d;
+}
+.sheep-logo {
+  height: 24px;
+  margin-inline-end: 8px;
+}
+@media (width >= 64rem) {
+  .site-header {
+    padding-inline: 32px;
+  }
+  .sheep-logo {
+    height: 32px;
+  }
 }
 
 /* fade + slight slide animations */
