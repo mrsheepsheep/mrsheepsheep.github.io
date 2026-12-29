@@ -16,7 +16,7 @@ theme = "paper"
   linkedin = 'alexandresouleau'             # linkedin.com/in/YOUR_LINKEDIN_ID
 
   # home page profile
-  avatar = 'https://avatars.githubusercontent.com/u/4931825?v=4'                 # gravatar email or image url
+  avatar = 'https://mrsheepsheep.github.io/sheep-eating-grass.svg'                 # animated sheep logo
   name = 'Alexandre Souleau'
   bio = 'Insecure by design'
 
