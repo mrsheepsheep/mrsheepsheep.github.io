@@ -8,18 +8,16 @@
     { x: '0', y: '-0.8em' },
     { x: '0', y: '0.8em' },
   ];
-  const titleSelector = [
-    '.site-title-text',
-    'main > h1:not(.absolute)',
-    'main article > header > h1',
-    'main > section > h2',
-  ].join(', ');
+  const titleSelector = '.site-title-text, main h1:not(.absolute), main h2';
 
   const animateTitle = (element) => {
     const text = (element.dataset.titleAnimationText || element.textContent)
       .trim()
       .replace(/\s+/g, ' ');
-    if (!text) return;
+    if (!text) {
+      element.classList.remove('title-animation-pending');
+      return;
+    }
 
     element.dataset.titleAnimationText = text;
     const labelTarget = element.closest('a') || element;
@@ -43,16 +41,42 @@
       fragment.append(letter);
     });
 
+    element.classList.remove('title-animation-pending');
+    element.classList.add('title-animation-active');
     element.textContent = '';
     element.append(fragment);
   };
 
-  const animateTitles = () => {
-    document.querySelectorAll(titleSelector).forEach(animateTitle);
+  if (!('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        animateTitle(entry.target);
+      });
+    },
+    { threshold: 0.1 },
+  );
+
+  const prepareTitles = () => {
+    document.querySelectorAll(titleSelector).forEach((element) => {
+      observer.unobserve(element);
+      if (element.dataset.titleAnimationText) {
+        element.textContent = element.dataset.titleAnimationText;
+      }
+      element.classList.remove(
+        'title-animation-active',
+        'title-animation-pending',
+      );
+      element.classList.add('title-animation-pending');
+      observer.observe(element);
+    });
   };
 
-  animateTitles();
+  prepareTitles();
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted) animateTitles();
+    if (event.persisted) prepareTitles();
   });
 })();

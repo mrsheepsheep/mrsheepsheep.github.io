@@ -172,10 +172,17 @@ html.dark .site-header {
   }
 }
 
+.title-animation-pending {
+  opacity: 0;
+}
+
 .title-animation-letter {
   display: inline-block;
   opacity: 0;
   transform: translate(var(--title-x), var(--title-y));
+}
+
+.title-animation-active .title-animation-letter {
   animation: title-letter-enter 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(var(--title-index) * 32ms);
   will-change: transform, opacity;
@@ -216,6 +223,9 @@ html.page-leaving main {
   html.page-leaving main {
     opacity: 1;
     transform: none;
+  }
+  .title-animation-pending {
+    opacity: 1;
   }
   .title-animation-letter {
     opacity: 1;
