@@ -43,6 +43,12 @@ img,
   image-rendering: pixelated;
 }
 
+/* pixelated theme icons (dark toggle + social icons are CSS backgrounds) */
+.btn-dark,
+.nav-wrapper nav a {
+  image-rendering: pixelated;
+}
+
 /* pixel font for site title and headings */
 .site-title,
 h1,
