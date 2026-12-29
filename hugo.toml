@@ -2,13 +2,21 @@ baseURL = 'https://mrsheepsheep.github.io/'
 languageCode = 'en-us'
 title = "MrSheepSheep's curiosities"
 theme = "paper"
+enableRobotsTXT = true
 
 [caches]
   [caches.images]
     dir = ':cacheDir/images'
 
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
 [params]
   # color style
+  mainSections = ['posts']
+  description = 'Security research and notes on cloud, identity, and software security.'
 
   # header social icons
   twitter = 'MrSheepSheep'               # twitter.com/YOUR_TWITTER_ID
@@ -16,7 +24,7 @@ theme = "paper"
   linkedin = 'alexandresouleau'             # linkedin.com/in/YOUR_LINKEDIN_ID
 
   # home page profile
-  avatar = 'https://mrsheepsheep.github.io/sheep-eating-grass.svg'                 # animated sheep logo
+  avatar = '/sheep-eating-grass.svg'                 # animated sheep logo
   name = 'Alexandre Souleau'
   bio = 'Insecure by design'
 
@@ -24,3 +32,14 @@ theme = "paper"
   monoDarkIcon = true                       # show monochrome dark mode icon
   favicon = 'favicon.svg'                   # pixel sheep mascot
   appleTouchIcon = 'apple-touch-icon.png'
+  rss = true
+
+[taxonomies]
+  tag = 'tags'
+
+[menu]
+  [[menu.main]]
+    identifier = 'about'
+    name = 'About'
+    url = '/about/'
+    weight = 10

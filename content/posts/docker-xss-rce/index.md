@@ -1,5 +1,6 @@
 ---
 title: Exploiting the Docker daemon from an XSS perspective
+tags: ['Docker', 'XSS', 'RCE']
 date: '2025-01-02T00:00:00+01:00'
 description: >-
   While reporting exposed docker daemons during an internal pentest, a colleague
@@ -53,7 +54,7 @@ To trigger the build, we prepare a simple HTML POST form against `127.0.0.1:2375
 
 Submitting the form will trigger the build and give a root reeverse shell to the Docker host.
 
-![demo](demo.gif)
+<video src="demo.mp4" controls preload="metadata" playsinline aria-label="Docker daemon escape demonstration"></video>
 
 ### SSRF and Server-Side XSS
 
