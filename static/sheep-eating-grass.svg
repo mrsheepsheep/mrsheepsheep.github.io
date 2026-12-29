@@ -23,8 +23,8 @@
     60%, 100% { transform: translate(0, 0); }
   }
   @keyframes graze-tilt {
-    0%, 18%, 60%, 100% { transform: rotate(0deg) scaleY(1); }
-    25%, 52% { transform: rotate(-12deg) scaleY(-1); }
+    0%, 18%, 60%, 100% { transform: rotate(0deg) scaleX(1); }
+    25%, 52% { transform: rotate(-12deg) scaleX(-1); }
   }
   @keyframes nibble {
     0%, 18% { opacity: 1; transform: translate(0, 0); }
