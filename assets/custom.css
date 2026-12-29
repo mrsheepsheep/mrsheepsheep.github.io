@@ -153,6 +153,14 @@ html.dark .site-header {
   }
 }
 
+/* wide tables scroll horizontally inside the article
+   instead of overflowing the page */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 /* fade + slight slide animations */
 @keyframes fade-slide-in {
   from {
