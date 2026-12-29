@@ -36,6 +36,7 @@
   <!---->
   {{- $css := slice $main $custom | resources.Concat "main.css" | minify -}}
   <link rel="preload stylesheet" as="style" href="{{- $css.Permalink -}}" />
+  <script defer src="{{- `title-animation.js` | absURL -}}"></script>
 
   <!-- dark icon -->
   {{- $dark_icon := "theme.png" -}}
