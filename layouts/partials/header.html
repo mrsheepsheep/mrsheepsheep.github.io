@@ -86,6 +86,21 @@
         window.location.href = url.href;
       }, 200);
     });
+
+    // restore visibility when returning via back/forward (bfcache):
+    // the page is restored with page-leaving still set, which would
+    // leave main invisible. Remove it and replay the enter animation.
+    window.addEventListener('pageshow', (event) => {
+      htmlClass.remove('page-leaving');
+      if (event.persisted) {
+        const main = document.querySelector('main');
+        if (main) {
+          main.style.animation = 'none';
+          void main.offsetWidth;
+          main.style.animation = '';
+        }
+      }
+    });
   </script>
 
   <div
