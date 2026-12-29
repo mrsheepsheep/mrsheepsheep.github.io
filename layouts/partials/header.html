@@ -1,17 +1,17 @@
 <header
-  class="mx-auto flex h-[4.5rem] max-w-(--w) px-4 lg:px-8 whitespace-nowrap lg:justify-center"
+  class="site-header mx-auto flex h-[4.5rem] max-w-(--w) whitespace-nowrap lg:justify-center"
 >
-  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto min-w-0">
+  <div class="title-wrapper relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
     <a
-      class="site-title -translate-y-[1px] text-xl lg:text-2xl font-medium truncate flex items-center"
+      class="site-title -translate-y-[1px] font-medium flex items-center"
       href="{{- `` | absURL -}}"
     >
       <img
         src="{{- `sheep.svg` | absURL -}}"
         alt=""
-        class="sheep-logo h-7 lg:h-8 w-auto shrink-0 ltr:mr-2 rtl:ml-2"
+        class="sheep-logo w-auto shrink-0"
       />
-      {{ site.Title }}
+      <span class="site-title-text">{{ site.Title }}</span>
     </a>
     <div
       class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer {{ if site.Params.monoDarkIcon }}[background:url(./theme.svg)_left_center/cover_no-repeat] dark:invert{{ else }}[background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)]{{ end }} dark:[background-position:right]"
@@ -21,7 +21,7 @@
   </div>
 
   <div
-    class="btn-menu relative z-50 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden ltr:-mr-8 rtl:-ml-8"
+    class="btn-menu relative z-50 flex h-[4.5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
     role="button"
     aria-label="Menu"
   ></div>
