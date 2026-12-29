@@ -1,0 +1,102 @@
+/* Pixel sheep theme — green palette, Mistral-style pixel art */
+
+/* Self-hosted pixel font */
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/silkscreen-400.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/silkscreen-700.ttf') format('truetype');
+}
+
+:root {
+  /* green accents instead of orange */
+  --color-orange-500: #16a34a;
+}
+
+/* background: soft green-tinted off-white / dark green-black */
+html {
+  --bg: #edf6e9 !important;
+}
+html.dark {
+  --bg: #0b150b !important;
+}
+
+/* square corners everywhere (pixel art) */
+.rounded-full,
+.rounded-md,
+.rounded-lg,
+.rounded-xl {
+  border-radius: 0;
+}
+
+/* crisp pixels for the mascot and pixel images */
+img,
+.sheep-logo {
+  image-rendering: pixelated;
+}
+
+/* pixel font for site title and headings */
+.site-title,
+h1,
+h2,
+h3 {
+  font-family: 'Silkscreen', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* green site title */
+.site-title {
+  color: #166534;
+}
+html.dark .site-title {
+  color: #4ade80;
+}
+
+/* green buttons */
+.btn {
+  background-color: #15803d;
+  color: #fff;
+}
+.btn:hover {
+  background-color: #166534;
+}
+html.dark .btn {
+  background-color: #4ade80;
+  color: #0b150b;
+}
+html.dark .btn:hover {
+  background-color: #86efac;
+}
+
+/* green links */
+.link:hover {
+  color: #16a34a;
+}
+html.dark .link:hover {
+  color: #4ade80;
+}
+
+/* green selection */
+::selection {
+  background-color: #bbf7d0;
+  color: #14532d;
+}
+html.dark ::selection {
+  background-color: #166534;
+  color: #f0fdf4;
+}
+
+/* subtle green bottom border on header */
+header {
+  border-bottom: 2px solid #bbf7d0;
+}
+html.dark header {
+  border-bottom-color: #14532d;
+}
