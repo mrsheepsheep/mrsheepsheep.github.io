@@ -43,9 +43,12 @@ img,
   image-rendering: pixelated;
 }
 
-/* pixelated theme icons (dark toggle + social icons are CSS backgrounds) */
+/* pixelated theme icons (dark toggle + social icons are CSS backgrounds).
+   Size forced here because the theme's compiled Tailwind CSS has no h-8/w-8. */
 .btn-dark,
 .nav-wrapper nav a {
+  width: 28px;
+  height: 28px;
   image-rendering: pixelated;
 }
 
