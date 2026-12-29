@@ -109,3 +109,41 @@ header {
 html.dark header {
   border-bottom-color: #14532d;
 }
+
+/* fade + slight slide animations */
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main {
+  animation: fade-slide-in 0.4s ease-out backwards;
+}
+
+/* fade-out when navigating to an internal page */
+main {
+  transition:
+    opacity 0.2s ease-in,
+    transform 0.2s ease-in;
+}
+html.page-leaving main {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main {
+    animation: none;
+    transition: none;
+  }
+  html.page-leaving main {
+    opacity: 1;
+    transform: none;
+  }
+}

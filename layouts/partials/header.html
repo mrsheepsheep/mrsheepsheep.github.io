@@ -69,6 +69,23 @@
     btnDark.addEventListener('click', () => {
       setDark(localStorage.getItem('dark') !== 'true');
     });
+
+    // fade-out on internal navigation
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.addEventListener('click', (event) => {
+      if (reduceMotion.matches || event.defaultPrevented) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target.closest('a');
+      if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname && url.hash) return;
+      event.preventDefault();
+      htmlClass.add('page-leaving');
+      setTimeout(() => {
+        window.location.href = url.href;
+      }, 200);
+    });
   </script>
 
   <div
